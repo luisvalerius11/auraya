@@ -682,7 +682,7 @@
     font-size:.86em; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#fff; border-bottom:1px solid rgba(239,233,217,.45); }
   .site-cap .go:hover{ border-bottom-color:#fff; }
   .price-t tr.line{ cursor:pointer; transition:background .2s; }
-  .price-t tr.line.on{ background:rgba(182,194,106,.14); box-shadow:inset 3px 0 0 var(--olive); }
+  .price-t tr.line.on{ background:rgba(182,194,106,.14); }
   .price-t tr.line:focus-visible{ outline:2px solid var(--olive); outline-offset:-2px; }
   @media (prefers-reduced-motion:reduce){ .site-plot, .site-tag, .price-t tr.line{ transition:none; } }
   /* two-page spread: the page has a fixed height, so the site and table sit tighter to keep it on one page */
@@ -1880,13 +1880,14 @@ body.narrow .price-t td{ font-size:.8em; }
   /* ================= SITE PLAN =================
      The masterplan on the price page. Plot outlines are the site boundary from the architect's
      masterplan sheet (A.01.01), split at the party walls (tools/floorplans/masterplan.py prints them);
-     their areas match the land sizes in the table. Land, price and reserved status are read from the
+     each plot ends at the bottom of its own parking (81.34% for A1-A3, 94.7% for A4); the shared
+     access road below is not part of any plot. Land, price and reserved status are read from the
      table itself, so the table stays the one source. */
   var SITE_PLOTS = {
-    A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,98.39 8.40,98.39 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
-    A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,98.39 31.28,98.39', tag:[42.5,29] },
-    A3:{ pts:'52.07,7.49 60.27,10.36 72.17,15.36 72.88,15.96 72.88,98.39 52.07,98.39', tag:[63.5,29] },
-    A4:{ pts:'72.88,15.96 79.66,21.73 90.30,31.11 94.63,39.05 95.88,46.96 97.63,66.83 99.19,82.28 98.86,98.39 72.88,98.39', tag:[83,43] }
+    A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,81.34 9.55,81.34 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
+    A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,81.34 31.28,81.34', tag:[42.5,29] },
+    A3:{ pts:'52.07,7.49 60.27,10.36 72.17,15.36 72.88,15.96 72.88,81.34 52.07,81.34', tag:[63.5,29] },
+    A4:{ pts:'72.88,15.96 79.66,21.73 90.30,31.11 94.63,39.05 95.88,46.96 97.63,66.83 99.19,82.28 98.94,94.7 72.88,94.7', tag:[83,43] }
   };
   (function sitePlan(){
     var page = document.querySelector('#pageStore .prices'); if (!page) return;
