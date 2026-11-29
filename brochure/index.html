@@ -622,9 +622,19 @@
   body.narrow .im-lb{ left:.8em; bottom:.7em; font-size:.56em; }
 
   /* materials */
-  .mat .split > .half-photo{ background-size:contain; background-repeat:no-repeat; background-position:center; background-color:#111; }
-  .mat-copy{ margin:auto 0; font-size:1.0em; line-height:1.7; text-align:center; font-weight:500; }
-  .mat-copy em{ display:block; margin-top:1.2em; font-weight:600; }
+  /* material schedule: a material board of stacked swatches, numbered, with a key below (like a printed mood board) */
+  .mat .page-inner{ padding:2.4em 2.8em 2em; }
+  .ms-head{ display:flex; justify-content:space-between; font-size:.66em; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:#2b2218; }
+  .ms-title{ font-size:2.1em; margin-top:.5em; }
+  .ms-board{ position:relative; width:100%; aspect-ratio:100/72; margin:auto 0; flex:none; }
+  .ms-sw{ position:absolute; margin:0; box-shadow:0 .5em 1.2em -.5em rgba(40,30,15,.45); }
+  .ms-sw img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .ms-sw figcaption{ position:absolute; left:0; bottom:100%; margin-bottom:.3em; padding:.1em .35em; font-size:.56em; letter-spacing:.08em; color:#5d564a; background:rgba(244,241,234,.9); }
+  .ms-key{ list-style:none; margin:0; padding:1em 0 0; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:row; gap:.45em 1.6em; }
+  .ms-key li{ font-size:.66em; line-height:1.35; color:#2b2218; }
+  .ms-key b{ font-weight:500; margin-right:.5em; color:#5d564a; }
+  .ms-key span{ display:block; padding-left:2.05em; font-size:.92em; color:#6d675a; }
+  .ms-note{ margin:.9em 0 0; font-size:.56em; font-style:italic; color:#6d675a; }
 
   /* add-ons: three roof options and rough solar returns */
   .addons .page-inner{ padding:2.4em 2.6em 2em; color:#2b2218; }
@@ -756,8 +766,6 @@ body.narrow .price-t td{ font-size:.8em; }
   body.tall .roi-intro .body-para{ font-size:.92em; }
   body.tall .roi-t th{ font-size:.85em; }
   body.tall .roi-t td{ font-size:.9em; padding:.45em .2em; }
-  body.tall .mat .split > .half-photo{ flex:1.25; background-size:cover; }
-  body.tall .mat-copy{ font-size:1.08em; }
   body.tall .ao-lede{ font-size:.88em; }
   body.tall .ao-txt h3{ font-size:.7em; }
   body.tall .ao-price{ font-size:.95em; }
@@ -1059,13 +1067,31 @@ body.narrow .price-t td{ font-size:.8em; }
     <span class="pnum" style="color:#3b362c;">14</span>
   </section>
 
-  <!-- 15 · MATERIALS -->
-  <section class="page mat" data-title="Materials">
-    <div class="split">
-      <div class="half-photo" style="background-image:url(img/21.webp)"></div>
-      <div class="half-text tex-cream">
-        <p class="mat-copy">We prioritize durability and design by selecting only the finest natural materials, including lime plaster, textured paint, natural stone, and Ulin wood. This commitment to premium craftsmanship ensures a home that is both raw and refined.<em>A timeless build designed to last forever.</em></p>
+  <!-- 15 · MATERIAL SCHEDULE: swatches cut from the project's own moodboard and renders (img/mat/),
+       stacked like a material board, with a numbered key -->
+  <section class="page tex-cream mat" data-title="Material Schedule">
+    <div class="page-inner">
+      <div class="ms-head"><span>Material schedule</span><span>(11.2026)</span></div>
+      <h2 class="fat-title ms-title">Made to last</h2>
+      <div class="ms-board">
+          <figure class="ms-sw" style="left:20%;top:5.56%;width:38%;aspect-ratio:2.583;z-index:1"><img src="img/mat/plaster.webp" alt="" loading="lazy" decoding="async"><figcaption>03</figcaption></figure>
+          <figure class="ms-sw" style="left:6%;top:16.67%;width:14%;aspect-ratio:0.246;z-index:2"><img src="img/mat/ulin.webp" alt="" loading="lazy" decoding="async"><figcaption>01</figcaption></figure>
+          <figure class="ms-sw" style="left:60%;top:2.78%;width:15%;aspect-ratio:0.465;z-index:3"><img src="img/mat/stone.webp" alt="" loading="lazy" decoding="async"><figcaption>02</figcaption></figure>
+          <figure class="ms-sw" style="left:28%;top:19.44%;width:28%;aspect-ratio:1.408;z-index:4"><img src="img/mat/paint.webp" alt="" loading="lazy" decoding="async"><figcaption>04</figcaption></figure>
+          <figure class="ms-sw" style="left:63%;top:36.11%;width:28%;aspect-ratio:0.974;z-index:5"><img src="img/mat/glass.webp" alt="" loading="lazy" decoding="async"><figcaption>07</figcaption></figure>
+          <figure class="ms-sw" style="left:18%;top:43.06%;width:24%;aspect-ratio:0.909;z-index:6"><img src="img/mat/travertine.webp" alt="" loading="lazy" decoding="async"><figcaption>05</figcaption></figure>
+          <figure class="ms-sw" style="left:40%;top:38.89%;width:14%;aspect-ratio:0.412;z-index:7"><img src="img/mat/walnut.webp" alt="" loading="lazy" decoding="async"><figcaption>06</figcaption></figure>
       </div>
+      <ol class="ms-key">
+        <li><b>01</b> Ulin wood <span>Doors, decking &amp; screens</span></li>
+        <li><b>05</b> Travertine <span>Both en-suite bathrooms</span></li>
+        <li><b>02</b> Natural stone <span>Feature &amp; garden walls</span></li>
+        <li><b>06</b> Warm walnut joinery <span>Kitchen &amp; wardrobes</span></li>
+        <li><b>03</b> Lime plaster <span>Walls, inside and out</span></li>
+        <li><b>07</b> Full-height glass <span>Sliding doors to pool &amp; garden</span></li>
+        <li><b>04</b> Textured paint <span>Mineral palette, matte</span></li>
+      </ol>
+      <p class="ms-note">Indicative; the final specification is set out in the building contract.</p>
     </div>
     <span class="pnum" style="color:#3b362c;">15</span>
   </section>
