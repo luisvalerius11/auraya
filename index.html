@@ -285,6 +285,10 @@
   @media(min-width:601px) and (max-width:1180px){
     .hero-photo::after{background:radial-gradient(ellipse 54% 62% at 24% 50%,rgba(0,0,0,.34) 0%,rgba(0,0,0,.24) 50%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.32) 45%,rgba(0,0,0,.14) 70%,rgba(0,0,0,0) 92%),linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42))}
   }
+  /* upright tablets: the spec line sits low over the bright pool deck, so the bottom fade is deeper there */
+  @media(min-width:601px) and (max-width:1180px) and (orientation:portrait){
+    .hero-photo::after{background:radial-gradient(ellipse 54% 62% at 24% 50%,rgba(0,0,0,.34) 0%,rgba(0,0,0,.24) 50%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.32) 45%,rgba(0,0,0,.14) 70%,rgba(0,0,0,0) 92%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 75%,rgba(0,0,0,.66))}
+  }
   @media(min-width:601px) and (max-width:900px){
     .intro-photo{aspect-ratio:3/2}
   }
@@ -292,7 +296,7 @@
     nav .nav-cta{display:none}
     .hero-stats{gap:28px}.price-row .price{font-size:2.2rem}
     /* phones: a light black wash over the photo so the paragraph reads, and spec figures that fit their boxes */
-    .hero-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.38) 32%,rgba(0,0,0,.6))}
+    .hero-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.44) 30%,rgba(0,0,0,.52) 55%,rgba(0,0,0,.62))}
     .hero-sub{font-size:1.02rem;line-height:1.65}
     .spec{padding:24px 18px}
     .spec .num{font-size:1.45rem;line-height:1.15}
