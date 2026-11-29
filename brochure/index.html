@@ -659,6 +659,46 @@
 
   /* payment */
   .price-t{ margin-top:2.4em; }
+  /* masterplan on the price page: the site sits straight on the page (transparent outside the plots) */
+  .site{ margin:1.6em 0 0; }
+  .site-map{ position:relative; aspect-ratio:2000/970; }
+  .site-map img{ display:block; width:100%; height:100%; filter:drop-shadow(0 .5em 1.2em rgba(0,0,0,.35)); }
+  .site-svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .site-plot{ fill:transparent; stroke:transparent; stroke-width:2; vector-effect:non-scaling-stroke; cursor:pointer; transition:fill .2s, stroke .2s; }
+  .site-plot.res{ fill:url(#siteHatch); }
+  .site-plot:hover{ fill:rgba(182,194,106,.16); }
+  .site-plot.on{ fill:rgba(182,194,106,.24); stroke:var(--olive); }
+  .site-plot.res.on, .site-plot.res:hover{ fill:url(#siteHatch); stroke:rgba(239,233,217,.85); }
+  .site-tag{ position:absolute; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:.35em;
+    padding:.25em .6em; border:0; border-radius:1em; cursor:pointer; font:inherit; font-family:var(--serif); font-size:.82em; letter-spacing:.08em;
+    background:rgba(22,19,14,.82); color:#fff; box-shadow:0 .2em .6em rgba(0,0,0,.3); transition:background .2s, color .2s; }
+  .site-tag::before{ content:""; position:absolute; inset:-12px -10px; }                /* a 44 pt tap area, larger than it looks */
+  .site-tag .res{ width:.4em; height:.4em; border-radius:50%; background:#d07a5c; }
+  .site-tag.on{ background:var(--olive); color:#16130e; }
+  .site-tag:focus-visible{ outline:2px solid var(--olive); outline-offset:2px; }
+  .site-road{ position:absolute; left:40%; top:87%; transform:translate(-50%,-50%); font-size:.5em; font-weight:600; letter-spacing:.26em;
+    text-transform:uppercase; color:rgba(22,19,14,.55); pointer-events:none; }
+  .site-cap{ display:flex; align-items:baseline; justify-content:space-between; gap:1em; margin-top:.9em; min-height:2.6em;
+    font-size:.76em; line-height:1.45; color:#ded7c3; }
+  .site-cap .v{ font-family:var(--serif); color:#fff; letter-spacing:.06em; margin-right:.4em; }
+  .site-cap .go{ flex:none; display:inline-flex; align-items:center; min-height:44px; border:0; background:none; cursor:pointer; padding:0; font:inherit;
+    font-size:.86em; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#fff; border-bottom:1px solid rgba(239,233,217,.45); }
+  .site-cap .go:hover{ border-bottom-color:#fff; }
+  .price-t tr.line{ cursor:pointer; transition:background .2s; }
+  .price-t tr.line.on{ background:rgba(182,194,106,.14); box-shadow:inset 3px 0 0 var(--olive); }
+  .price-t tr.line:focus-visible{ outline:2px solid var(--olive); outline-offset:-2px; }
+  @media (prefers-reduced-motion:reduce){ .site-plot, .site-tag, .price-t tr.line{ transition:none; } }
+  /* two-page spread: the page has a fixed height, so the site and table sit tighter to keep it on one page */
+  body.spread .prices .roi-head{ gap:.9em; }
+  body.spread .prices .site{ margin:.8em 0 0; }
+  body.spread .prices .site-map{ width:80%; margin:0 auto; }              /* narrowed further by fitSite() when the page is short */
+  body.spread .prices .site-cap{ margin-top:.5em; min-height:0; }
+  body.spread .prices .price-t{ margin-top:.6em; }
+  body.spread .prices .price-t td{ padding-top:.42em; padding-bottom:.42em; }
+  body.spread .prices .price-note-2{ margin-top:.3em; }
+  body.spread .prices .price-note{ margin-top:.8em; }
+  body.narrow .site{ margin-top:1.2em; }
+  body.narrow .price-t{ margin-top:1.4em; }
 .price-t td{ font-size:1em; padding:.85em .2em; }
 .price-t td:first-child{ font-family:var(--serif); font-size:1.25em; color:#fff; letter-spacing:.06em; }
 .price-t td:nth-child(4), .price-t td:nth-child(5){ font-weight:600; color:#fff; }
@@ -1153,9 +1193,20 @@ body.narrow .price-t td{ font-size:.8em; }
         <h2 class="serif-title roi-title">Price List</h2>
         <div class="roi-intro">
           <p class="body-para">Four villas, each on its own plot. Every villa shares the same 145 sqm two bedroom design with private pool and roof terrace; the price follows the size of the land.</p>
-          <a class="roi-btn plan-btn" href="/plan/">Simulate your payment plan <span aria-hidden="true">→</span></a>
         </div>
       </div>
+      <!-- the site: four plots, tap one (or a row) to see its land and price; plots and table follow each other (script: SITE PLAN) -->
+      <figure class="site" aria-label="Masterplan: the four plots">
+        <div class="site-map">
+          <img src="img/masterplan.webp" width="2000" height="970" alt="Masterplan of the four villa plots, A1 to A4 from west to east, with the shared access road and green buffer along the south edge" loading="lazy" decoding="async">
+          <svg class="site-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><pattern id="siteHatch" width="1.2" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width=".35" height="2.4" fill="rgba(22,19,14,.38)"/></pattern></defs>
+          </svg>
+          <span class="site-road" aria-hidden="true">Access road</span>
+        </div>
+        <figcaption class="site-cap" aria-live="polite"></figcaption>
+      </figure>
       <table class="roi-t price-t">
         <tr><th>Villa</th><th>Land Size</th><th>Building Size</th><th>Price (IDR)</th><th>Price (USD)</th></tr>
         <tr class="line"><td>A1</td><td>147 sqm</td><td>145 sqm</td><td>5.689.000.000</td><td>$319,607</td></tr>
@@ -1700,6 +1751,11 @@ body.narrow .price-t td{ font-size:.8em; }
       show(n, 'keyboard'); picker.children[n].focus();
     });
     scroller.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') return; e.stopPropagation(); });
+    /* the masterplan's "Floor plans" link opens this page on that villa */
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-plan-villa]') : null; if (!b) return;
+      for (var i = 0; i < VILLAS.length; i++) if (VILLAS[i].id === b.dataset.planVilla) show(i, 'masterplan');
+    });
     show(0, null);
 
     /* ---------- full-screen viewer ---------- */
@@ -1823,6 +1879,73 @@ body.narrow .price-t td{ font-size:.8em; }
       body.addEventListener('pointerup', up); body.addEventListener('pointercancel', up);
       return { open:open };
     })();
+  })();
+
+  /* ================= SITE PLAN =================
+     The masterplan on the price page. Plot outlines are the site boundary from the architect's
+     masterplan sheet (A.01.01), split at the party walls (tools/floorplans/masterplan.py prints them);
+     their areas match the land sizes in the table. Land, price and reserved status are read from the
+     table itself, so the table stays the one source. */
+  var SITE_PLOTS = {
+    A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,98.39 8.40,98.39 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
+    A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,98.39 31.28,98.39', tag:[42.5,29] },
+    A3:{ pts:'52.07,7.49 60.27,10.36 72.17,15.36 72.88,15.96 72.88,98.39 52.07,98.39', tag:[63.5,29] },
+    A4:{ pts:'72.88,15.96 79.66,21.73 90.30,31.11 94.63,39.05 95.88,46.96 97.63,66.83 99.19,82.28 98.86,98.39 72.88,98.39', tag:[83,43] }
+  };
+  (function sitePlan(){
+    var page = document.querySelector('#pageStore .prices'); if (!page) return;
+    var map = page.querySelector('.site-map'), svg = page.querySelector('.site-svg'), cap = page.querySelector('.site-cap');
+    var NS = 'http://www.w3.org/2000/svg', rows = {}, cur = null;
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    Array.prototype.forEach.call(page.querySelectorAll('.price-t tr.line'), function(tr){
+      var id = tr.cells[0].firstChild.textContent.trim(); rows[id] = tr; tr.dataset.villa = id; tr.tabIndex = 0;
+    });
+    Object.keys(SITE_PLOTS).forEach(function(id){
+      var P = SITE_PLOTS[id], tr = rows[id]; if (!tr) return;
+      var res = tr.classList.contains('reserved'), land = tr.cells[1].textContent.trim();
+      var poly = document.createElementNS(NS, 'polygon'); poly.setAttribute('points', P.pts);
+      poly.setAttribute('class', 'site-plot' + (res ? ' res' : '')); poly.dataset.villa = id; svg.appendChild(poly);
+      var b = el('button', 'site-tag' + (res ? ' res' : '')); b.type = 'button'; b.dataset.villa = id;
+      b.style.left = P.tag[0] + '%'; b.style.top = P.tag[1] + '%';
+      b.appendChild(el('span', 'id', id)); if (res){ var d = el('span', 'res'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+      b.setAttribute('aria-label', 'Villa ' + id + ', land ' + land + (res ? ', reserved' : '') + ': show price');
+      map.appendChild(b);
+    });
+    function pick(id, source){
+      cur = id; var tr = rows[id]; if (!tr) return;
+      Array.prototype.forEach.call(page.querySelectorAll('[data-villa]'), function(e){
+        e.classList.toggle('on', e.dataset.villa === id);
+        if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', e.dataset.villa === id ? 'true' : 'false');
+      });
+      var res = tr.classList.contains('reserved');
+      cap.innerHTML = '';
+      var t = el('span'); t.appendChild(el('span', 'v', 'Villa ' + id));
+      var land = tr.cells[1].textContent.trim(), idr = tr.cells[3].childNodes[0].textContent.trim(), usd = tr.cells[4].textContent.trim();
+      t.appendChild(document.createTextNode('Land ' + land + (res ? ' · Reserved' : ' · IDR ' + idr + ' · ≈ ' + usd)));
+      cap.appendChild(t);
+      var go = el('button', 'go', 'Floor plans →'); go.type = 'button'; go.dataset.goto = String(pages.indexOf(document.querySelector('.planpg')) + 1); go.dataset.planVilla = id;
+      cap.appendChild(go);
+      if (source) track('site_plot', { villa:id, source:source });
+    }
+    page.addEventListener('click', function(e){ var t = e.target.closest('.site-plot, .site-tag, .price-t tr.line'); if (t) pick(t.dataset.villa, t.tagName === 'TR' ? 'table' : 'plan'); });
+    page.addEventListener('keydown', function(e){
+      var t = e.target.closest('.price-t tr.line'); if (t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); pick(t.dataset.villa, 'table'); }
+    });
+    cap.textContent = 'Tap a plot or a row to see its land and price.';
+    /* on a two-page spread the page has a fixed height: narrow the site until everything fits (no inner scroll) */
+    var site = page.querySelector('.site-map'), inner = page.querySelector('.page-inner'), queued = false;
+    function fitSite(){
+      queued = false;
+      if (!document.body.classList.contains('spread') || !inner.clientHeight){ site.style.width = ''; return; }
+      site.style.width = '';
+      var over = inner.scrollHeight - inner.clientHeight; if (over <= 0) return;
+      var w = site.offsetWidth, h = page.querySelector('.site-map').offsetHeight;
+      site.style.width = Math.max(w * 0.6, w * (h - over - 4) / h) + 'px';   /* below 60% it scrolls instead */
+    }
+    function queue(){ if (!queued){ queued = true; requestAnimationFrame(fitSite); } }
+    if (window.ResizeObserver){ var ro = new ResizeObserver(queue); ro.observe(inner); ro.observe(page.querySelector('.price-t')); }
+    page.querySelector('.site-map img').addEventListener('load', queue);
+    window.addEventListener('resize', queue);
   })();
 
   var store   = document.getElementById('pageStore');
