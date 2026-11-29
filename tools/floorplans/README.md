@@ -55,3 +55,14 @@ and assigned per room in `plans.py`.
 Sheets carry no built-area figures (the drawing totals differ from the 145 m² used in marketing);
 room sizes come from the drawing. The rooftop jacuzzi is labelled as an optional add-on.
 
+
+## Masterplan (brochure price page)
+
+```
+python3 tools/floorplans/masterplan.py "<architect pdf>" brochure/img
+```
+
+Renders the four plots as one site (`brochure/img/masterplan.webp`, transparent outside the site) from
+the masterplan sheet (A.01.01) and prints each plot's outline as percentages of the image, for
+`SITE_PLOTS` in `brochure/index.html`. Plots are the site boundary split at the party walls; their areas
+(A1 147.6, A2 121.6, A3 114.1, A4 110.8 sqm) match the price list.
