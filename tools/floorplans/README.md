@@ -65,5 +65,4 @@ python3 tools/floorplans/masterplan.py "<architect pdf>" brochure/img
 Renders the four plots as one site (`brochure/img/masterplan.webp`, transparent outside the site) from
 the masterplan sheet (A.01.01) and prints each plot's outline as percentages of the image, for
 `SITE_PLOTS` in `brochure/index.html`. Plots are the site boundary split at the party walls; their areas
-(A1 147.6, A2 121.6, A3 114.1, A4 110.8 sqm) match the price list. The drawing has no north arrow: set
-`SITE_NORTH` (degrees clockwise from "up" on the plan) in `brochure/index.html` to show one.
+(A1 147.6, A2 121.6, A3 114.1, A4 110.8 sqm) match the price list.

@@ -662,16 +662,12 @@
   .site-tag{ position:absolute; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:.35em;
     padding:.25em .6em; border:0; border-radius:1em; cursor:pointer; font:inherit; font-family:var(--serif); font-size:.82em; letter-spacing:.08em;
     background:rgba(22,19,14,.82); color:#fff; box-shadow:0 .2em .6em rgba(0,0,0,.3); transition:background .2s, color .2s; }
-  .site-tag::before{ content:""; position:absolute; inset:-10px; }                     /* a larger tap area than it looks */
+  .site-tag::before{ content:""; position:absolute; inset:-12px -10px; }                /* a 44 pt tap area, larger than it looks */
   .site-tag .res{ width:.4em; height:.4em; border-radius:50%; background:#d07a5c; }
   .site-tag.on{ background:var(--olive); color:#16130e; }
   .site-tag:focus-visible{ outline:2px solid var(--olive); outline-offset:2px; }
   .site-road{ position:absolute; left:40%; top:87%; transform:translate(-50%,-50%); font-size:.5em; font-weight:600; letter-spacing:.26em;
     text-transform:uppercase; color:rgba(22,19,14,.55); pointer-events:none; }
-  .site-north{ position:absolute; right:.4em; top:-.2em; display:flex; flex-direction:column; align-items:center; width:1.6em; color:var(--bone);
-    font-size:.9em; transform-origin:50% 40%; }
-  .site-north svg{ width:1.3em; height:1.3em; }
-  .site-north b{ font-size:.55em; letter-spacing:.1em; font-weight:600; }
   .site-cap{ display:flex; align-items:baseline; justify-content:space-between; gap:1em; margin-top:.9em; min-height:2.6em;
     font-size:.76em; line-height:1.45; color:#ded7c3; }
   .site-cap .v{ font-family:var(--serif); color:#fff; letter-spacing:.06em; margin-right:.4em; }
@@ -680,9 +676,10 @@
   .site-cap .go:hover{ border-bottom-color:#fff; }
   .price-t tr.line{ cursor:pointer; transition:background .2s; }
   .price-t tr.line.on{ background:rgba(182,194,106,.14); box-shadow:inset 3px 0 0 var(--olive); }
+  .price-t tr.line:focus-visible{ outline:2px solid var(--olive); outline-offset:-2px; }
+  @media (prefers-reduced-motion:reduce){ .site-plot, .site-tag, .price-t tr.line{ transition:none; } }
   /* two-page spread: the page has a fixed height, so the site and table sit tighter to keep it on one page */
   body.spread .prices .roi-head{ gap:.9em; }
-  body.spread .prices .roi-btn{ margin-top:.7em; }
   body.spread .prices .site{ margin:.8em 0 0; }
   body.spread .prices .site-map{ width:80%; margin:0 auto; }              /* narrowed further by fitSite() when the page is short */
   body.spread .prices .site-cap{ margin-top:.5em; min-height:0; }
@@ -1170,7 +1167,6 @@ body.narrow .price-t td{ font-size:.8em; }
         <h2 class="serif-title roi-title">Price List</h2>
         <div class="roi-intro">
           <p class="body-para">Four villas, each on its own plot. Every villa shares the same 145 sqm two bedroom design with private pool and roof terrace; the price follows the size of the land.</p>
-          <a class="roi-btn plan-btn" href="/plan/">Simulate your payment plan <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <!-- the site: four plots, tap one (or a row) to see its land and price; plots and table follow each other (script: SITE PLAN) -->
@@ -1182,7 +1178,6 @@ body.narrow .price-t td{ font-size:.8em; }
               <rect width=".35" height="2.4" fill="rgba(22,19,14,.38)"/></pattern></defs>
           </svg>
           <span class="site-road" aria-hidden="true">Access road</span>
-          <span class="site-north" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 2l5 12h-10z" fill="currentColor"/><path d="M12 22V14" stroke="currentColor" stroke-width="1.6"/></svg><b>N</b></span>
         </div>
         <figcaption class="site-cap" aria-live="polite"></figcaption>
       </figure>
@@ -1864,9 +1859,7 @@ body.narrow .price-t td{ font-size:.8em; }
      The masterplan on the price page. Plot outlines are the site boundary from the architect's
      masterplan sheet (A.01.01), split at the party walls (tools/floorplans/masterplan.py prints them);
      their areas match the land sizes in the table. Land, price and reserved status are read from the
-     table itself, so the table stays the one source. NORTH: the drawing has no north arrow; set the
-     bearing of north in degrees clockwise from "up" on the plan to show one. */
-  var SITE_NORTH = null;
+     table itself, so the table stays the one source. */
   var SITE_PLOTS = {
     A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,98.39 8.40,98.39 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
     A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,98.39 31.28,98.39', tag:[42.5,29] },
@@ -1892,10 +1885,12 @@ body.narrow .price-t td{ font-size:.8em; }
       b.setAttribute('aria-label', 'Villa ' + id + ', land ' + land + (res ? ', reserved' : '') + ': show price');
       map.appendChild(b);
     });
-    if (SITE_NORTH != null){ var nEl = map.querySelector('.site-north'); nEl.hidden = false; nEl.style.transform = 'rotate(' + SITE_NORTH + 'deg)'; }
     function pick(id, source){
       cur = id; var tr = rows[id]; if (!tr) return;
-      Array.prototype.forEach.call(page.querySelectorAll('[data-villa]'), function(e){ e.classList.toggle('on', e.dataset.villa === id); });
+      Array.prototype.forEach.call(page.querySelectorAll('[data-villa]'), function(e){
+        e.classList.toggle('on', e.dataset.villa === id);
+        if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', e.dataset.villa === id ? 'true' : 'false');
+      });
       var res = tr.classList.contains('reserved');
       cap.innerHTML = '';
       var t = el('span'); t.appendChild(el('span', 'v', 'Villa ' + id));
