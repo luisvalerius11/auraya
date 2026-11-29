@@ -693,7 +693,9 @@
       bar.setAttribute('aria-hidden', on ? 'false' : 'true');
       bar.tabIndex = on ? 0 : -1;
     }
-    new IntersectionObserver(function(e){ resultSeen = e[0].isIntersecting; show(); }, { threshold:.25 }).observe(result);
+    /* the bar stays until the figures themselves are fully on screen, not just the top of the card */
+    var figs = result.querySelector('.figs') || result;
+    new IntersectionObserver(function(e){ resultSeen = e[0].intersectionRatio >= .95; show(); }, { threshold:[0, .95, 1] }).observe(figs);
     new IntersectionObserver(function(e){ panelSeen = e[0].isIntersecting; show(); }).observe(panel);
     bar.addEventListener('click', function(){
       result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
