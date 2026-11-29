@@ -132,6 +132,28 @@
   .price-row .from{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
   .price-row .price{font-family:var(--font-head);font-size:2.8rem;color:var(--brown);letter-spacing:.01em}
   .price-row .note{color:var(--ink-soft);font-size:.94rem}
+  /* inventory schedule: every villa with its status */
+  .inv{margin-top:56px}
+  .inv-title{font-family:var(--font-head);font-weight:500;font-size:1.5rem;letter-spacing:.04em;color:var(--brown)}
+  .inv-sub{margin-top:10px;max-width:64ch;color:var(--ink-soft);font-size:.96rem}
+  .inv-scroll{margin-top:22px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .inv-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--paper);border:1px solid var(--line)}
+  .inv-t th{text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:14px 18px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .inv-t td{padding:16px 18px;border-bottom:1px solid var(--line);font-size:.98rem;white-space:nowrap}
+  .inv-t tbody tr:last-child td{border-bottom:0}
+  .inv-t .v{font-family:var(--font-head);font-size:1.25rem;color:var(--brown)}
+  .inv-t .num-c{text-align:right}
+  .inv-t tr.taken td{color:rgba(43,34,24,.45)}
+  .inv-t tr.taken .num-c{text-decoration:line-through}
+  .inv-go{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .inv-go:hover{color:var(--ink)}
+  .inv-res{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9b4a2e}
+  .inv-note{margin-top:12px;font-size:.8rem;color:var(--ink-soft)}
+  @media(max-width:600px){
+    .inv-t .hide-s,.inv-go .hide-s{display:none}
+    .inv-t th,.inv-t td{padding:13px 10px}
+    .inv-go{font-size:.66rem;letter-spacing:.06em}
+  }
   .plan-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--brown);border:1px solid var(--brown);padding:14px 22px;border-radius:2px;transition:background .25s,color .25s}
   .plan-link:hover,.plan-link:focus-visible{background:var(--brown);color:var(--cream)}
 
@@ -420,6 +442,22 @@
       <span class="price">Rp 5.306.000.000</span>
       <span class="note">≈ USD 298,090 at IDR 17.800 per USD · all transactions are in Indonesian Rupiah (IDR), USD figures are indicative only · leasehold 30+20 or freehold-equivalent HGB via PT&nbsp;PMA · reserve by 31 December 2026 and your rooftop jacuzzi (worth Rp 250 M) is included free · full price list for both options in the investor pack</span>
     </div>
+    <div class="inv" id="inventory">
+      <h3 class="inv-title">Inventory schedule</h3>
+      <p class="inv-sub">Four villas, each on its own plot, all the same 145 m² two-bedroom design with private pool and roof terrace. The price follows the size of the land.</p>
+      <div class="inv-scroll">
+        <table class="inv-t">
+          <thead><tr><th>Villa</th><th>Land</th><th class="hide-s">Built</th><th class="hide-s">Bedrooms</th><th class="num-c">Price (IDR)</th><th class="num-c hide-s">≈ USD</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="v">A1</td><td>147 m²</td><td class="hide-s">145 m²</td><td class="hide-s">2</td><td class="num-c">5.689.000.000</td><td class="num-c hide-s">$319,607</td><td><a class="inv-go" href="/plan/?villa=A1"><span class="hide-s">Available · </span>Simulate →</a></td></tr>
+            <tr class="taken"><td class="v">A2</td><td>121 m²</td><td class="hide-s">145 m²</td><td class="hide-s">2</td><td class="num-c">5.430.000.000</td><td class="num-c hide-s">$305,056</td><td><span class="inv-res">Reserved</span></td></tr>
+            <tr><td class="v">A3</td><td>114 m²</td><td class="hide-s">145 m²</td><td class="hide-s">2</td><td class="num-c">5.342.000.000</td><td class="num-c hide-s">$300,112</td><td><a class="inv-go" href="/plan/?villa=A3"><span class="hide-s">Available · </span>Simulate →</a></td></tr>
+            <tr><td class="v">A4</td><td>110 m²</td><td class="hide-s">145 m²</td><td class="hide-s">2</td><td class="num-c">5.306.000.000</td><td class="num-c hide-s">$298,090</td><td><a class="inv-go" href="/plan/?villa=A4"><span class="hide-s">Available · </span>Simulate →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="inv-note">Prices as of 27 November 2026, leasehold 30+20 or freehold-equivalent HGB; 5% BPHTB applies on top for freehold.</p>
+    </div>
     <a href="/plan/" class="plan-link" id="planLink">Simulate your payment plan, add-ons &amp; promotions <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -587,7 +625,7 @@
     if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const groups=[
       '.scarcity','.intro-photo','.intro-copy > *','.section-head > *','.compare-table tbody tr','.compare-foot',
-      '.spec','.price-row','.plan-link','.gal-item','.loc-hl li','.loc-link','.map','.proof','.roi-card','.roi-disclaimer',
+      '.spec','.price-row','.inv','.plan-link','.gal-item','.loc-hl li','.loc-link','.map','.proof','.roi-card','.roi-disclaimer',
       '.offer-copy > .eyebrow, .offer-copy > h2, .offer-copy > p','.gives li','.card-form','.foot-grid > *'
     ];
     const io=new IntersectionObserver(entries=>{
@@ -636,6 +674,15 @@
     if(window.AurayaRef&&AurayaRef.canPlan){track('plan_open',null,{from:'landing'});return;}
     e.preventDefault(); gatePlan('landing');
   });
+  /* inventory schedule: "Simulate" opens the simulator on that villa; without a lead ID it goes through the form first */
+  document.querySelectorAll('.inv-go').forEach(l=>l.addEventListener('click',e=>{
+    const villa=new URL(l.href).searchParams.get('villa');
+    if(window.AurayaRef&&AurayaRef.canPlan){l.href=AurayaRef.withParams(l.getAttribute('href'));track('plan_open',null,{from:'inventory',villa});return;}
+    e.preventDefault();
+    const q=new URLSearchParams(location.search); q.set('villa',villa);
+    try{history.replaceState(null,'','?'+q+location.hash);}catch(err){}
+    gatePlan('inventory');
+  }));
   /* arriving from the brochure's "Get the exact location" (/#leadForm): put the cursor in the form */
   if(location.hash==='#leadForm') setTimeout(()=>{document.querySelector('#offer .card-form').scrollIntoView({block:'center'});document.getElementById('name').focus({preventScroll:true});},400);
   /* "Get the exact location": scroll to the investor-pack form and put the cursor in the first field */
