@@ -178,7 +178,6 @@ Single Fin, Padang Padang Beach and Uluwatu Temple (above) are also switched off
 | W2 | **Tirtha Uluwatu** | Glass chapel + Dining Pavilion, Jl Raya Uluwatu. @tirthabali |
 | W3 | **Bvlgari Resort Bali** | Stone-and-glass chapel near Uluwatu Temple |
 | W4 | **Alila Villas Uluwatu** | Clifftop resort, Pecatu |
-| W5 | **Six Senses Uluwatu** | Clifftop ceremonies + ballroom |
 | W6 | **Khayangan Estate** | Private clifftop estate, exclusive buyout. Please confirm it is still taking bookings |
 | W7 | **Wonderland Uluwatu** | Clifftop event venue on Jl Batu Nunggalan. Please confirm it is still taking bookings |
 
