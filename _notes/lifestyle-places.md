@@ -162,7 +162,6 @@ For each place, fill in:
 | 15 | **CIRE** (Dining) | Signature restaurant at Alila Villas Uluwatu, Pecatu. Sunday lobster brunch |
 | 16 | **Double Ikat** (Dining) | Balinese / Indonesian, open kitchen, at Renaissance Bali Uluwatu, Jl. Pantai Balangan |
 | 17 | **Svaha Spa Bingin** (Wellness) | Balinese massage spa near Bingin Beach (Wonderspace group) |
-| 18 | **Six Senses Spa Uluwatu** (Wellness) | The spa at Six Senses Uluwatu, Pecatu: spa, gym, yoga pavilion. Use the spa's own listing if it has one |
 | 19 | **Karma Spa at Karma Kandara** (Wellness) | Karma Kandara resort, Ungasan: infrared sauna, ice bath, soaking pool. Please confirm day guests can book |
 | 20 | **Bambu Fitness** (Wellness) | Open-air gym, Jl. Pantai Bingin (some listings say Jl. Raya Uluwatu, Ungasan: please confirm on Google Maps) |
 | 21 | **Raw Gym Uluwatu** (Wellness) | Semi-open gym: CrossFit, Muay Thai, boxing |
