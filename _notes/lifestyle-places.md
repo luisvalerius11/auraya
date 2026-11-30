@@ -150,7 +150,6 @@ For each place, fill in:
 | # | Place (tab) | What to look up / notes |
 |---|---|---|
 | 5 | **Monster Padel Social Club** (Wellness) | Jalan Belimbing Sari I, Pecatu. 10 courts, pool, sauna, ice baths, yoga studio. monsterpadel.id |
-| 6 | **Karma Beach Bali** (Beach Clubs) | The beach club below Karma Kandara resort, Ungasan. Use the *Karma Beach* listing, not the resort |
 | 7 | **Ulu Cliffhouse** (Beach Clubs) | Jl. Labuansait, Pecatu. Includes the new Burnt restaurant. @ulucliffhouse |
 | 8 | **OneEighty at The Edge** (Beach Clubs) | Day club with the glass-bottomed cliff pool, Pecatu. oneeightybali.com |
 | 9 | **El Kabron** (Nightlife) | Spanish restaurant & cliff club, Jl. Pantai Cemongkak, Pecatu. @elkabronbali |
