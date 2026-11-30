@@ -630,11 +630,8 @@
   .ms-sw{ position:absolute; margin:0; box-shadow:0 .5em 1.2em -.5em rgba(40,30,15,.45); }
   .ms-sw img{ display:block; width:100%; height:100%; object-fit:cover; }
   .ms-sw figcaption{ position:absolute; left:0; bottom:100%; margin-bottom:.3em; padding:.1em .35em; font-size:.56em; letter-spacing:.08em; color:#5d564a; background:rgba(244,241,234,.9); }
-  .ms-key{ list-style:none; margin:0; padding:1em 0 0; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:row; gap:.45em 1.6em; }
-  .ms-key li{ font-size:.66em; line-height:1.35; color:#2b2218; }
-  .ms-key b{ font-weight:500; margin-right:.5em; color:#5d564a; }
-  .ms-key span{ display:block; padding-left:2.05em; font-size:.92em; color:#6d675a; }
-  .ms-note{ margin:.9em 0 0; font-size:.56em; font-style:italic; color:#6d675a; }
+  .ms-key{ list-style:none; margin:0; padding:1.2em 0 0; display:grid; grid-template-columns:1fr 1fr; gap:.3em 1.6em; }
+  .ms-key li{ font-size:.66em; font-weight:400; line-height:1.4; color:#2b2218; }
 
   /* add-ons: three roof options and rough solar returns */
   .addons .page-inner{ padding:2.4em 2.6em 2em; color:#2b2218; }
@@ -685,7 +682,7 @@
     font-size:.86em; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#fff; border-bottom:1px solid rgba(239,233,217,.45); }
   .site-cap .go:hover{ border-bottom-color:#fff; }
   .price-t tr.line{ cursor:pointer; transition:background .2s; }
-  .price-t tr.line.on{ background:rgba(182,194,106,.14); box-shadow:inset 3px 0 0 var(--olive); }
+  .price-t tr.line.on{ background:rgba(182,194,106,.14); }
   .price-t tr.line:focus-visible{ outline:2px solid var(--olive); outline-offset:-2px; }
   @media (prefers-reduced-motion:reduce){ .site-plot, .site-tag, .price-t tr.line{ transition:none; } }
   /* two-page spread: the page has a fixed height, so the site and table sit tighter to keep it on one page */
@@ -1123,15 +1120,14 @@ body.narrow .price-t td{ font-size:.8em; }
           <figure class="ms-sw" style="left:40%;top:38.89%;width:14%;aspect-ratio:0.412;z-index:7"><img src="img/mat/walnut.webp" alt="" loading="lazy" decoding="async"><figcaption>06</figcaption></figure>
       </div>
       <ol class="ms-key">
-        <li><b>01</b> Ulin wood <span>Doors, decking &amp; screens</span></li>
-        <li><b>05</b> Travertine <span>Both en-suite bathrooms</span></li>
-        <li><b>02</b> Natural stone <span>Feature &amp; garden walls</span></li>
-        <li><b>06</b> Warm walnut joinery <span>Kitchen &amp; wardrobes</span></li>
-        <li><b>03</b> Lime plaster <span>Walls, inside and out</span></li>
-        <li><b>07</b> Full-height glass <span>Sliding doors to pool &amp; garden</span></li>
-        <li><b>04</b> Textured paint <span>Mineral palette, matte</span></li>
+        <li>01 Ulin wood</li>
+        <li>05 Travertine</li>
+        <li>02 Natural stone</li>
+        <li>06 Walnut joinery</li>
+        <li>03 Lime plaster</li>
+        <li>07 Full-height glass</li>
+        <li>04 Textured paint</li>
       </ol>
-      <p class="ms-note">Indicative; the final specification is set out in the building contract.</p>
     </div>
     <span class="pnum" style="color:#3b362c;">15</span>
   </section>
@@ -1884,13 +1880,14 @@ body.narrow .price-t td{ font-size:.8em; }
   /* ================= SITE PLAN =================
      The masterplan on the price page. Plot outlines are the site boundary from the architect's
      masterplan sheet (A.01.01), split at the party walls (tools/floorplans/masterplan.py prints them);
-     their areas match the land sizes in the table. Land, price and reserved status are read from the
+     each plot ends at the bottom of its own parking (81.34% for A1-A3, 94.7% for A4); the shared
+     access road below is not part of any plot. Land, price and reserved status are read from the
      table itself, so the table stays the one source. */
   var SITE_PLOTS = {
-    A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,98.39 8.40,98.39 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
-    A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,98.39 31.28,98.39', tag:[42.5,29] },
-    A3:{ pts:'52.07,7.49 60.27,10.36 72.17,15.36 72.88,15.96 72.88,98.39 52.07,98.39', tag:[63.5,29] },
-    A4:{ pts:'72.88,15.96 79.66,21.73 90.30,31.11 94.63,39.05 95.88,46.96 97.63,66.83 99.19,82.28 98.86,98.39 72.88,98.39', tag:[83,43] }
+    A1:{ pts:'0.80,5.04 3.62,2.40 15.28,1.59 29.64,4.15 31.28,4.32 31.28,81.34 9.55,81.34 10.61,65.71 6.39,40.62 3.63,23.10', tag:[20,29] },
+    A2:{ pts:'31.28,4.32 38.80,5.06 51.34,7.24 52.07,7.49 52.07,81.34 31.28,81.34', tag:[42.5,29] },
+    A3:{ pts:'52.07,7.49 60.27,10.36 72.17,15.36 72.88,15.96 72.88,81.34 52.07,81.34', tag:[63.5,29] },
+    A4:{ pts:'72.88,15.96 79.66,21.73 90.30,31.11 94.63,39.05 95.88,46.96 97.63,66.83 99.19,82.28 98.94,94.7 72.88,94.7', tag:[83,43] }
   };
   (function sitePlan(){
     var page = document.querySelector('#pageStore .prices'); if (!page) return;
