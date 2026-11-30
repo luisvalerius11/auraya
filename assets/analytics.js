@@ -238,7 +238,12 @@
 
   var box = null;
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function close(){ if (box){ box.remove(); box = null; } }
+  var opener = null;   /* the link or button that opened the panel, if any: focus goes back to it on close */
+  function close(){
+    if (box){ box.remove(); box = null; }
+    if (opener && document.contains(opener) && opener.offsetParent !== null) opener.focus();
+    opener = null;
+  }
   function open(showOptions){
     if (!configured) return;
     close();
@@ -287,8 +292,17 @@
   document.addEventListener('click', function(e){
     var t = e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
     if (!t) return;
-    e.preventDefault(); open(true);
+    e.preventDefault();
+    var link = t.matches('a, button') ? t : (t.querySelector('a, button') || t);
+    open(true);
+    if (!box) return;
+    opener = link;
+    /* move keyboard and screen-reader focus into the panel, on its first control */
+    var first = box.querySelector('input:not([disabled]), button:not([hidden])');
+    if (first) first.focus();
   });
+  /* Escape closes a panel the reader opened (the first-visit banner still waits for a choice) */
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box && opener) close(); });
   window.aurayaConsent = { open:function(){ open(true); }, get:function(){ return { analytics:consent.analytics, marketing:consent.marketing, followup:consent.followup }; } };
 
   /* start: apply a saved choice, or ask. The brochure never shows the banner by itself:
