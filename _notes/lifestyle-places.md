@@ -165,7 +165,6 @@ For each place, fill in:
 | 20 | **Bambu Fitness** (Wellness) | Open-air gym, Jl. Pantai Bingin (some listings say Jl. Raya Uluwatu, Ungasan: please confirm on Google Maps) |
 | 21 | **Raw Gym Uluwatu** (Wellness) | Semi-open gym: CrossFit, Muay Thai, boxing |
 | 22 | **Muscle Beach Club** (Wellness) | Ungasan. Air-conditioned gym, outdoor CrossFit area, pool |
-| 23 | **Uluwatu Collective** (Wellness) | Open gym + functional, HIIT and sculpt classes, personal training |
 
 Single Fin, Padang Padang Beach and Uluwatu Temple (above) are also switched off the same way.
 
