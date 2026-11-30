@@ -228,6 +228,13 @@ class Plan:
             if not row:
                 continue
             if x < c.x0 + 25 and c.x0 - x < 550:
+                if c.x0 - x > 60:
+                    # the chain belongs to the villa further west (the architect dimensioned the depth
+                    # once, beside A1): keep only what this villa shares with it, from shared_from_y down
+                    lim = getattr(self, "shared_from_y", None)
+                    row = [r for r in row if lim is not None and r[0] >= lim - 0.5]
+                    if not row:
+                        continue
                 out["left"].append((abs(x - c.x0), row))
             elif x > c.x1 - 25 and x - c.x1 < 100:
                 out["right"].append((abs(x - c.x1), row))

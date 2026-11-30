@@ -246,6 +246,8 @@ def build(pdf, out, only=None):
         for (slug, fname, page), (zones, labels, decor) in zip(FLOORS, defs):
             plan = Plan(doc[page], CLIPS[n])
             plan.site_exclude = SITE_EXCLUDE.get((n, page), ())
+            if n in (2, 3):
+                plan.shared_from_y = 224.6   # the house from the terrace line down is the same as A1's
             img, legend = plan.render(zones, labels, F, decor, underlay=ground_raw if page else None)
             os.makedirs(os.path.join(out, "brochure"), exist_ok=True)
             plan_only = img.copy()  # plan + dimensions + labels, no title block: for the brochure page
