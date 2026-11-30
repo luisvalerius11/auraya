@@ -238,7 +238,12 @@ class Plan:
                 out["left"].append((abs(x - c.x0), row))
             elif x > c.x1 - 25 and x - c.x1 < 100:
                 out["right"].append((abs(x - c.x1), row))
-        return {k: [r for _, r in sorted(v)] for k, v in out.items()}
+        rows = {k: [r for _, r in sorted(v)] for k, v in out.items()}
+        # measured additions (villas the architect did not dimension): per row, (y_from, y_to) in pt
+        for k, segs in enumerate(getattr(self, "extra_left", ())):
+            if k < len(rows["left"]):
+                rows["left"][k] = sorted(rows["left"][k] + [(a, b, int(round(mm(b - a) / 5.0)) * 5) for a, b in segs])
+        return rows
 
     def with_dimensions(self, img, fonts):
         rows = self.dimension_rows()

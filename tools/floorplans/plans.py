@@ -157,6 +157,16 @@ OVERFLOW = {
 }
 
 
+# Side dimensions of the pool zone for A2 and A3, which the architect only drew for A1: measured
+# on the ground floor at the pool's west end, from the inner face of the boundary wall through the
+# overflow edge, pool and coping to the terrace line (y 224.6). Rows: detail chain, overall.
+POOL_ZONE_DIMS = {
+    2: [[(123.66, 133.07), (133.07, 141.56), (141.56, 218.09), (218.09, 224.6)], [(123.66, 224.6)]],
+    3: [[(141.92, 150.43), (150.43, 154.74), (154.74, 207.59), (207.59, 211.85), (211.85, 224.6)],
+        [(141.92, 224.6)]],
+}
+
+
 def villa_123(n):
     dx = (n - 2) * MODULE
     gf, gfl = shift(V2_GF_HOUSE, V2_GF_HOUSE_LABELS, dx)
@@ -248,6 +258,7 @@ def build(pdf, out, only=None):
             plan.site_exclude = SITE_EXCLUDE.get((n, page), ())
             if n in (2, 3):
                 plan.shared_from_y = 224.6   # the house from the terrace line down is the same as A1's
+                plan.extra_left = POOL_ZONE_DIMS[n]
             img, legend = plan.render(zones, labels, F, decor, underlay=ground_raw if page else None)
             os.makedirs(os.path.join(out, "brochure"), exist_ok=True)
             plan_only = img.copy()  # plan + dimensions + labels, no title block: for the brochure page
