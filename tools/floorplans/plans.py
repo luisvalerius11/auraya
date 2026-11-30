@@ -48,7 +48,7 @@ V2_GF_HOUSE = [
     ("rug", 410, 278),
     ("furn:walnut", 370, 365, 392, 435), ("furn:walnut", 419, 413, 447, 436), ("furn:walnut", 490, 413, 516, 436),
     ("terrazzo", 364, 225, 405, 262),
-    ("polished_concrete", 405, 225, 586, 262),
+    ("polished_concrete", 405, 225, 586, 262), ("marble", 405, 224.6, 582, 262, "paint"),
     ("terrazzo", 364, 432, 442, 466),
     ("stair", 442, 432, 500, 466),
     ("marble", 364, 262, 586, 466),
@@ -164,6 +164,7 @@ def villa_123(n):
         # keep the rug and joinery (first 4), replace V2's shower/terrace (next 2) with Villa 1's own
         gf = [("water", 206, 165)] + gf[:4] + [
             ("terrazzo", 157, 222, 195, 256), ("polished_concrete", 195, 215, 372, 256),
+            ("marble", 195, 224.6, 369, 262, "paint"),
             ("polished_concrete", 300, 100, 372, 222), ("polished_concrete", 108, 100, 302, 214),
             ("planting", 120, 300), ("planting", 130, 215),
         ] + gf[6:]
@@ -191,6 +192,7 @@ def villa_4():
         ("furn:walnut", 797, 435, 820, 503), ("furn:walnut", 845, 478, 870, 503), ("furn:walnut", 905, 478, 930, 503),
         ("water", 860, 255), ("rug", 832, 345), ("planting", 1030, 450),
         ("terrazzo", 800, 296, 830, 333), ("polished_concrete", 830, 292, 1003, 333),
+        ("marble", 830, 292.6, 1003, 333, "paint"),
         ("polished_concrete", 912, 172, 1020, 294), ("polished_concrete", 795, 172, 915, 294),
         ("planting", 1000, 172, 1068, 568, "edge"),
         ("terrazzo", 800, 502, 868, 532), ("stair", 868, 502, 975, 532),
