@@ -179,7 +179,6 @@ Single Fin, Padang Padang Beach and Uluwatu Temple (above) are also switched off
 | W3 | **Bvlgari Resort Bali** | Stone-and-glass chapel near Uluwatu Temple |
 | W4 | **Alila Villas Uluwatu** | Clifftop resort, Pecatu |
 | W6 | **Khayangan Estate** | Private clifftop estate, exclusive buyout. Please confirm it is still taking bookings |
-| W7 | **Wonderland Uluwatu** | Clifftop event venue on Jl Batu Nunggalan. Please confirm it is still taking bookings |
 
 Alternates if you want more: The Ungasan Clifftop Resort (with Sundays), The Edge, Karma Kandara,
 Jumeirah Bali. Left out: Hilton (Nusa Dua, too far), Ulu Cliffhouse (events, not weddings).
