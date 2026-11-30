@@ -155,7 +155,7 @@ For each place, fill in:
 | 8 | **OneEighty at The Edge** (Beach Clubs) | Day club with the glass-bottomed cliff pool, Pecatu. oneeightybali.com |
 | 9 | **El Kabron** (Nightlife) | Spanish restaurant & cliff club, Jl. Pantai Cemongkak, Pecatu. @elkabronbali |
 | 10 | **Motel Mexicola Uluwatu** (Nightlife) | Jl. Pantai Bingin, opened July 2026. New, so few reviews yet |
-| 11 | **Saltwood** (Dining) | Cliffside restaurant & bar, Jl. Petra Bingin, opened June 2026 |
+| 11 | **Petra Bingin** (Dining, formerly Saltwood) | Cliffside restaurant & bar, Jl. Petra Bingin. Photo in; rating still to check |
 | 12 | **Suluban Beach** (Beaches) | Cave beach at the Uluwatu surf break (Blue Point) |
 | 13 | **The Cave** (Dining) | Chef Ryan Clift, 22 seats, in a limestone cave at The Edge, Pecatu. Booking required. thecavebali.com |
 | 14 | **Oliverra** (Dining) | Mediterranean, clifftop at Umana Bali (LXR), Jl. Melasti, Ungasan. @oliverra.bali |
