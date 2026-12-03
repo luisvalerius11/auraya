@@ -100,13 +100,13 @@ V2_GF_DECOR = [  # inside the 7.5 m module (same in every villa, Villa 4 shifted
     ("pot_plant", 577, 350, 9),
 ]
 STRIP = [("shrub", 373, 128, 9, 0), ("palm", 372, 160, 20), ("shrub", 373, 192, 9, 2), ("shrub", 373, 214, 9, 1)]
-GF_OUTSIDE = {  # loungers where the revision draws them, and garden planting, per villa
-    1: [("lounger", 233, 236.5, 135), ("lounger", 270.5, 236, 135),
+GF_OUTSIDE = {  # loungers at the centre and angle of the drawing's own (from its lounger outlines), planting
+    1: [("lounger", 233.4, 237.1, 137), ("lounger", 270.1, 237.1, 137),
         ("palm", 92, 152, 15), ("shrub", 101, 195, 9, 1), ("palm", 114, 238, 16), ("shrub", 124, 282, 10, 2),
         ("shrub", 134, 320, 9, 0), ("palm", 141, 360, 14), ("shrub", 149, 400, 7, 1)],
-    2: [("lounger", 551.5, 160, 73), ("lounger", 551.5, 192, 73)] + STRIP,
-    3: [("lounger", 656.5, 240, 135), ("lounger", 700, 240, 135)],
-    4: [("lounger", 879, 303, 135), ("lounger", 921.5, 303, 135),
+    2: [("lounger", 552.3, 160.9, 72.7), ("lounger", 552.3, 192.9, 72.7)] + STRIP,
+    3: [("lounger", 656.7, 240.9, 130.6), ("lounger", 699.0, 239.7, 130.4)],
+    4: [("lounger", 879.5, 308.9, 130.6), ("lounger", 922.2, 308.6, 130.5),
         ("palm", 1022, 330, 18), ("shrub", 1026, 380, 12, 1), ("palm", 1030, 440, 20), ("shrub", 1030, 498, 12, 2),
         ("palm", 1034, 546, 18), ("shrub", 812, 581, 10, 0), ("shrub", 852, 582, 10, 2), ("shrub", 892, 581, 10, 1),
         ("shrub", 932, 582, 10, 0), ("shrub", 972, 581, 10, 2), ("shrub", 1012, 582, 10, 1)],

@@ -607,6 +607,21 @@ class Plan:
         def ink(mask, color, alpha):
             canvas[mask] = canvas[mask] * (1 - alpha) + rgb(color) * alpha
 
+        if decor:
+            # the drawing's own lounger outlines sit under the rendered loungers: hide them there
+            hide = Image.new("L", (W, H), 0)
+            hd = ImageDraw.Draw(hide)
+            for it in decor:
+                if it[0] == "lounger":
+                    cx, cy = self.px(it[1], it[2])
+                    t = math.radians(it[3])
+                    ux, uy = math.sin(t), -math.cos(t)               # long axis
+                    vx, vy = -uy, ux
+                    hl, hw = 25.5 * S, 11 * S                         # half length / width, with margin
+                    hd.polygon([(cx + sx * hl * ux + sy * hw * vx, cy + sx * hl * uy + sy * hw * vy)
+                                for sx, sy in ((1, 1), (1, -1), (-1, -1), (-1, 1))], fill=255)
+            hm = np.array(hide) > 0
+            m_fine = m_fine & ~hm
         ink(m_above & ~walls, PAL["fine"], 0.35)
         # plot boundary: solid black outside the building (CAD dash gaps closed); hidden over floors
         inside = floor | furn
