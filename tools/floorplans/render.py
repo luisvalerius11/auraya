@@ -495,7 +495,7 @@ class Plan:
                 assign[i] = "furn"
         # 3) zones by centroid, first match wins
         for z in zones:
-            if len(z) == 3 or (len(z) > 5 and z[5] == "paint") or z[0].startswith("furn:"):
+            if len(z) == 3 or (len(z) > 5 and z[5] in ("paint", "cover")) or z[0].startswith("furn:"):
                 continue
             edge_ok = len(z) > 5 and z[5] == "edge"
             for i in idx[1:]:
@@ -573,6 +573,21 @@ class Plan:
                 if z[0] not in cache:
                     cache[z[0]] = self.material(z[0])
                 canvas[r] = cache[z[0]][r]
+            elif len(z) > 5 and z[5] == "cover":
+                # outdoor decks: steps and kerbs the flood fill took for furniture become deck too
+                x0, y0 = self.px(*z[1:3])
+                x1, y1 = self.px(*z[3:5])
+                r = np.zeros((H, W), bool)
+                r[max(y0, 0):y1, max(x0, 0):x1] = True
+                water = np.isin(lab, idx[assign == "water"])
+                r &= (floor | furn) & ~walls & ~water
+                if gp is not None:
+                    r &= ~gp
+                if z[0] not in cache:
+                    cache[z[0]] = self.material(z[0])
+                canvas[r] = cache[z[0]][r]
+                floor |= r
+                furn &= ~r
 
         def shadow(mask, dx, dy, blur, k):
             im = Image.fromarray((mask * 255).astype(np.uint8))
@@ -592,6 +607,21 @@ class Plan:
         def ink(mask, color, alpha):
             canvas[mask] = canvas[mask] * (1 - alpha) + rgb(color) * alpha
 
+        if decor:
+            # the drawing's own lounger outlines sit under the rendered loungers: hide them there
+            hide = Image.new("L", (W, H), 0)
+            hd = ImageDraw.Draw(hide)
+            for it in decor:
+                if it[0] == "lounger":
+                    cx, cy = self.px(it[1], it[2])
+                    t = math.radians(it[3])
+                    ux, uy = math.sin(t), -math.cos(t)               # long axis
+                    vx, vy = -uy, ux
+                    hl, hw = 25.5 * S, 11 * S                         # half length / width, with margin
+                    hd.polygon([(cx + sx * hl * ux + sy * hw * vx, cy + sx * hl * uy + sy * hw * vy)
+                                for sx, sy in ((1, 1), (1, -1), (-1, -1), (-1, 1))], fill=255)
+            hm = np.array(hide) > 0
+            m_fine = m_fine & ~hm
         ink(m_above & ~walls, PAL["fine"], 0.35)
         # plot boundary: solid black outside the building (CAD dash gaps closed); hidden over floors
         inside = floor | furn

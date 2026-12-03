@@ -100,13 +100,13 @@ V2_GF_DECOR = [  # inside the 7.5 m module (same in every villa, Villa 4 shifted
     ("pot_plant", 577, 350, 9),
 ]
 STRIP = [("shrub", 373, 128, 9, 0), ("palm", 372, 160, 20), ("shrub", 373, 192, 9, 2), ("shrub", 373, 214, 9, 1)]
-GF_OUTSIDE = {  # loungers where the revision draws them, and garden planting, per villa
-    1: [("lounger", 233, 236.5, 135), ("lounger", 270.5, 236, 135),
+GF_OUTSIDE = {  # loungers at the centre and angle of the drawing's own (from its lounger outlines), planting
+    1: [("lounger", 233.4, 237.1, 137), ("lounger", 270.1, 237.1, 137),
         ("palm", 92, 152, 15), ("shrub", 101, 195, 9, 1), ("palm", 114, 238, 16), ("shrub", 124, 282, 10, 2),
         ("shrub", 134, 320, 9, 0), ("palm", 141, 360, 14), ("shrub", 149, 400, 7, 1)],
-    2: [("lounger", 551.5, 160, 73), ("lounger", 551.5, 192, 73)] + STRIP,
-    3: [("lounger", 656.5, 240, 135), ("lounger", 700, 240, 135)],
-    4: [("lounger", 879, 303, 135), ("lounger", 921.5, 303, 135),
+    2: [("lounger", 552.3, 160.9, 72.7), ("lounger", 552.3, 192.9, 72.7)] + STRIP,
+    3: [("lounger", 656.7, 240.9, 130.6), ("lounger", 699.0, 239.7, 130.4)],
+    4: [("lounger", 879.5, 308.9, 130.6), ("lounger", 922.2, 308.6, 130.5),
         ("palm", 1022, 330, 18), ("shrub", 1026, 380, 12, 1), ("palm", 1030, 440, 20), ("shrub", 1030, 498, 12, 2),
         ("palm", 1034, 546, 18), ("shrub", 812, 581, 10, 0), ("shrub", 852, 582, 10, 2), ("shrub", 892, 581, 10, 1),
         ("shrub", 932, 582, 10, 0), ("shrub", 972, 581, 10, 2), ("shrub", 1012, 582, 10, 1)],
@@ -154,7 +154,7 @@ OVERFLOW = {
     1: [(115.9, 128.2), (295.9, 128.2), (295.9, 137.2), (115.9, 137.2)],
     2: [(387.2, 135.2), (526.9, 143.4), (526.9, 153.1), (387.2, 144.8)],
     3: [(599.8, 153.7), (740.8, 176.3), (741.6, 186.2), (599.8, 163.5)],
-    4: [(812.4, 200.6), (921.7, 248.1), (919.7, 257.8), (812.4, 211.1)],
+    4: [(812.4, 200.6), (921.7, 248.1), (953.4, 248.1), (953.4, 257.8), (919.7, 257.8), (812.4, 211.1)],   # slant, then east
 }
 
 
@@ -172,14 +172,17 @@ def villa_123(n):
             ("terrazzo", 157, 212, 197, 262), ("polished_concrete", 195, 213, 372, 262),
             ("marble", 197, 211.8, 366, 262.8, "paint"),
             ("polished_concrete", 298, 112, 368, 212),          # sunken deck (FFL -0.650) and its steps
+            ("polished_concrete", 297, 128, 366, 211.6, "cover"),
         ] + gf[7:]
         gfl = [L("Pool", 175, 168, "15 m²", light=True), L("Sunken", 325, 168),
                L("Shower", 177, 240), L("Terrace", 332, 244)] + gfl[2:]
     elif n == 2:
-        gf = [("water", 425, 182), ("polished_concrete", 527, 135, 586, 222)] + gf
+        gf = [("water", 425, 182), ("polished_concrete", 527, 135, 586, 222),
+              ("polished_concrete", 528, 130, 582, 221.5, "cover")] + gf
         gfl = [L("Pool", 425, 182, "11.25 m²", light=True), L("Sunbed", 553, 214)] + gfl
     else:
-        gf = [("water", 640, 197), ("polished_concrete", 741, 170, 799, 224)] + gf
+        gf = [("water", 640, 197), ("polished_concrete", 741, 170, 799, 224),
+              ("polished_concrete", 742, 170, 794, 224.3, "cover")] + gf
         gfl = [L("Pool", 640, 197, "7.4 m²", light=True)] + [
             dict(l, at=(740, 245)) if l["name"] == "Terrace" else l for l in gfl]
     gf = [("poly", "overflow", OVERFLOW[n])] + gf
@@ -198,6 +201,7 @@ def villa_4():
         ("terrazzo", 800, 296, 830, 333), ("polished_concrete", 830, 292, 1003, 333),
         ("marble", 833, 292.6, 1003, 333, "paint"),
         ("polished_concrete", 918, 240, 1006, 290), ("polished_concrete", 795, 172, 1020, 294),
+        ("polished_concrete", 954, 244, 1004, 292.4, "cover"),
         ("planting", 1000, 172, 1068, 568, "edge"),
         ("terrazzo", 800, 502, 868, 532), ("stair", 868, 502, 975, 532),
         ("marble", 797, 333, 1003, 532), ("pavers", 797, 532, 1003, 568, "edge"), ("pavers", 797, 531, 1001, 567, "paint"),
