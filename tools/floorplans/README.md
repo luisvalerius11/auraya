@@ -56,6 +56,22 @@ Sheets carry no built-area figures (the drawing totals differ from the 145 m² u
 room sizes come from the drawing. The rooftop jacuzzi is labelled as an optional add-on.
 
 
+## Drawings
+
+The plans are built from `drawings/villa-matteo-rev-301126.pdf`, the architect's masterplan DWG
+(revision RCD 30.11.2026) converted to a layered PDF. When a new DWG revision arrives:
+
+```
+dwg2dxf -y -o drawing.dxf drawing.dwg              # LibreDWG (https://github.com/LibreDWG/libredwg)
+python3 tools/floorplans/dwg2pdf.py drawing.dxf tools/floorplans/drawings/<name>.pdf
+python3 tools/floorplans/plans.py tools/floorplans/drawings/<name>.pdf assets/floorplans
+```
+
+`dwg2pdf.py` maps the architect's CAD layers onto the ones `render.py` reads, rebuilds dimension
+chains from the DIMENSION entities, keeps wall and planting hatches as filled polygons (AWAL, AGRN),
+and drops revision clouds and grid lines. It places each sheet in the frame of the first drawing PDF,
+so the coordinates in `plans.py` stay valid; only what the revision moved needs updating there.
+
 ## Masterplan (brochure price page)
 
 ```

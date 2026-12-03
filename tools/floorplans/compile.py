@@ -35,7 +35,7 @@ def cover():
     centred(dr, y + 210, "Villas A1 – A4  ·  Uluwatu, Bali", font("jost-latin.woff2", 64), SOFT)
     dr.line([(PW / 2 - 220, y + 330), (PW / 2 + 220, y + 330)], fill=GOLD, width=4)
     centred(dr, y + 380, "Ground floor  ·  Second floor  ·  Rooftop", font("jost-latin.woff2", 48), SOFT)
-    centred(dr, PH - 170, "Indicative plans based on the architect's design development drawings of 05.01.2026. "
+    centred(dr, PH - 170, "Indicative plans based on the architect's drawings, revision 30.11.2026. "
             "Dimensions in millimetres.", font("jost-latin.woff2", 34), SOFT)
     return page
 
@@ -52,7 +52,7 @@ def villa_page(board_path, n):
     board.thumbnail((PW - 280, PH - 250 - 200), Image.LANCZOS)
     page.paste(board, ((PW - board.width) // 2, 290 + (PH - 290 - 170 - board.height) // 2))
     f2 = font("jost-latin.woff2", 32)
-    foot = f"Auraya Villas  ·  Villa A{n}  ·  Indicative, design development 05.01.2026  ·  Dimensions in mm"
+    foot = f"Auraya Villas  ·  Villa A{n}  ·  Indicative, architect's revision 30.11.2026  ·  Dimensions in mm"
     dr.text((140, PH - 120), foot, font=f2, fill=SOFT)
     return page
 
