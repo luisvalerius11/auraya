@@ -495,7 +495,7 @@ class Plan:
                 assign[i] = "furn"
         # 3) zones by centroid, first match wins
         for z in zones:
-            if len(z) == 3 or (len(z) > 5 and z[5] == "paint") or z[0].startswith("furn:"):
+            if len(z) == 3 or (len(z) > 5 and z[5] in ("paint", "cover")) or z[0].startswith("furn:"):
                 continue
             edge_ok = len(z) > 5 and z[5] == "edge"
             for i in idx[1:]:
@@ -573,6 +573,21 @@ class Plan:
                 if z[0] not in cache:
                     cache[z[0]] = self.material(z[0])
                 canvas[r] = cache[z[0]][r]
+            elif len(z) > 5 and z[5] == "cover":
+                # outdoor decks: steps and kerbs the flood fill took for furniture become deck too
+                x0, y0 = self.px(*z[1:3])
+                x1, y1 = self.px(*z[3:5])
+                r = np.zeros((H, W), bool)
+                r[max(y0, 0):y1, max(x0, 0):x1] = True
+                water = np.isin(lab, idx[assign == "water"])
+                r &= (floor | furn) & ~walls & ~water
+                if gp is not None:
+                    r &= ~gp
+                if z[0] not in cache:
+                    cache[z[0]] = self.material(z[0])
+                canvas[r] = cache[z[0]][r]
+                floor |= r
+                furn &= ~r
 
         def shadow(mask, dx, dy, blur, k):
             im = Image.fromarray((mask * 255).astype(np.uint8))

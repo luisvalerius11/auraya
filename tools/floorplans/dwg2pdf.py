@@ -51,13 +51,29 @@ def main(dxf, out):
     msp = doc.modelspace()
     prims = []          # (layer, kind, data)
 
-    def walk(entities, parent=None, depth=0):
+    layer_lt = {l.dxf.name: (l.dxf.linetype or "").upper() for l in doc.layers}
+
+    def hidden(e, lay, parent_lt):
+        """Hidden and dashed lines are things below the floor drawn (pump room, tanks) or construction
+        lines; only the overhead layers (ABOV) keep them, drawn faint."""
+        lt = (e.dxf.get("linetype", "BYLAYER") or "BYLAYER").upper()
+        if lt == "BYLAYER":
+            lt = layer_lt.get(lay, "")
+        elif lt == "BYBLOCK":
+            lt = parent_lt
+        return lt, ("HIDDEN" in lt or "DASH" in lt) and lay.split("$")[-1] not in ("ABOV", "B-ABOV-1")
+
+    def walk(entities, parent=None, depth=0, parent_lt=""):
         for e in entities:
             t = e.dxftype()
             lay = e.dxf.layer if e.dxf.layer != "0" or not parent else parent
             try:
+                lt, skip = hidden(e, lay, parent_lt)
                 if t == "INSERT" and depth < 8:
-                    walk(e.virtual_entities(), lay if lay != "0" else parent, depth + 1)
+                    walk(e.virtual_entities(), lay if lay != "0" else parent, depth + 1, lt)
+                    continue
+                if skip and t != "DIMENSION" and t != "HATCH":
+                    continue
                 elif t == "DIMENSION":
                     a = e.dxf.get("angle", 0) or 0
                     p1, p2, dp = e.dxf.defpoint2, e.dxf.defpoint3, e.dxf.defpoint
