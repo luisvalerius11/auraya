@@ -35,6 +35,8 @@ def rgb(h):
 
 def classify(d):
     lay = (d.get("layer") or "").split("$")[-1]
+    if lay in ("AWAL", "AGRN"):
+        return None                    # filled hatches, read as masks by Plan.fill_mask()
     if lay in ("ATEX", "ADIM", "0", "AHAT", ""):
         return None
     if d.get("fill") is not None and d.get("color") in (None, (1.0, 1.0, 1.0)):
@@ -76,6 +78,7 @@ class Plan:
         self.W, self.H = int(self.clip.width * S), int(self.clip.height * S)
         c = self.clip
         hit = lambda r: r.x1 >= c.x0 and r.x0 <= c.x1 and r.y1 >= c.y0 and r.y0 <= c.y1
+        self._hit = hit
         self.layers = {k: [] for k in ("struct", "site", "poche", "slat", "fine", "column", "above", "furnline", "garden")}
         for d in page.get_drawings():
             if hit(d["rect"]):
@@ -83,6 +86,24 @@ class Plan:
                 if k:
                     self.layers[k].append(d)
         self.rng = np.random.default_rng(7)
+
+    def fill_mask(self, name):
+        """Mask of a filled-hatch layer (AWAL walls, AGRN planting) from drawings converted with
+        dwg2pdf.py, each hatch a closed polygon. None when the drawing has no such layer."""
+        polys = [d for d in self.page.get_drawings()
+                 if d.get("layer") == name and d.get("fill") is not None and self._hit(d["rect"])]
+        if not any(d.get("layer") == name for d in self.page.get_drawings()):
+            return None
+        img = Image.new("L", (self.W, self.H), 0)
+        dr = ImageDraw.Draw(img)
+        for d in polys:
+            pts = []
+            for it in d["items"]:
+                if it[0] == "l":
+                    pts += [it[1], it[2]]
+            if len(pts) > 2:
+                dr.polygon([((p.x - self.clip.x0) * S, (p.y - self.clip.y0) * S) for p in pts], fill=255)
+        return np.array(img) > 0
 
     def px(self, x, y):
         return int((x - self.clip.x0) * S), int((y - self.clip.y0) * S)
@@ -228,6 +249,8 @@ class Plan:
             if not row:
                 continue
             if x < c.x0 + 25 and c.x0 - x < 550:
+                if getattr(self, "skip_left_inside", False) and x > c.x0 - 15:
+                    continue                  # the neighbouring villa's own right-hand chain
                 if c.x0 - x > 60:
                     # the chain belongs to the villa further west (the architect dimensioned the depth
                     # once, beside A1): keep only what this villa shares with it, from shared_from_y down
@@ -435,6 +458,9 @@ class Plan:
 
         walls = ndi.binary_closing(m_poche, structure=np.ones((9, 9)), iterations=2)
         walls = ndi.binary_opening(walls, structure=np.ones((5, 5))) | m_col
+        wf = self.fill_mask("AWAL")
+        if wf is not None:
+            walls |= wf
 
         barrier = ndi.binary_dilation(m_struct | m_fine | walls | m_poche | m_site, iterations=2)
         lab, n = ndi.label(~barrier)
@@ -506,7 +532,15 @@ class Plan:
         is_furn = np.array([bool(a) and a.startswith("furn") for a in assign])
         furn = ndi.binary_dilation(np.isin(lab, idx[is_furn]), iterations=2) & ~walls
         # gardens: wherever the drawing carries the planting hatch, plant it (beats any zone guess)
-        if self.layers["garden"]:
+        gp = self.fill_mask("AGRN")
+        if gp is not None:
+            water = np.isin(lab, idx[assign == "water"])
+            gm = gp & ~walls & ~furn & ~water
+            if "planting" not in cache:
+                cache["planting"] = self.material("planting")
+            canvas[gm] = cache["planting"][gm]
+            floor |= gm
+        elif self.layers["garden"]:
             water = np.isin(lab, idx[assign == "water"])
             free = ~walls & ~furn & ~water & ~m_struct & ~m_fine
             gm = self.raster("garden", 1.0, 3)

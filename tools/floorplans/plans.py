@@ -1,7 +1,8 @@
 """Definitions for every villa and floor, and the build driver.
 
-Coordinates are PDF points on the A3 sheets of the architect's PDF
-(2026_0109 Villa Matteo Luas Bangunan, drawing date 05.01.2026).
+Coordinates are PDF points on the A3 sheets of the architect's drawing: the masterplan DWG,
+revision RCD 30.11.2026, converted with dwg2pdf.py into the frame of the first drawing PDF
+(2026_0109 Villa Matteo Luas Bangunan, 05.01.2026), so positions read the same in both.
 Villas 1-3 sit on a 7.5 m module (212.6 pt at 1:100), so most of Villa 1's and 3's
 zones are Villa 2's shifted; pools and gardens differ and are defined per villa.
 
@@ -47,17 +48,17 @@ def L(name, x, y, sub="", **kw):
 V2_GF_HOUSE = [
     ("rug", 410, 278),
     ("furn:walnut", 370, 365, 392, 435), ("furn:walnut", 419, 413, 447, 436), ("furn:walnut", 490, 413, 516, 436),
-    ("terrazzo", 364, 225, 405, 262),
-    ("polished_concrete", 405, 225, 586, 262), ("marble", 405, 224.6, 582, 262, "paint"),
+    ("terrazzo", 364, 222, 408, 262),
+    ("polished_concrete", 405, 225, 586, 262), ("marble", 408, 221.7, 582, 262.8, "paint"),
     ("terrazzo", 364, 432, 442, 466),
     ("stair", 442, 432, 500, 466),
     ("marble", 364, 262, 586, 466),
     ("pavers", 362, 466, 586, 508, "edge"),
 ]
 V2_GF_HOUSE_LABELS = [
-    L("Shower", 391, 243), L("Terrace", 500, 246),
+    L("Shower", 391, 243), L("Terrace", 495, 242),
     L("Living", 548, 330, "25 m²"), L("Dining + Kitchen", 432, 409, "15 m²"),
-    L("Powder", 398, 447, "3 m²"), L("Bike Parking", 474, 488),
+    L("Powder", 398, 447, "3 m²"),
 ]
 V2_2F = [
     ("furn", 441, 265), ("furn", 530, 265), ("marble", 440, 302), ("marble", 520, 302),
@@ -71,11 +72,14 @@ V2_2F_LABELS = [
     L("Bathroom", 437, 368, "6 m²"), L("Bathroom", 526, 368, "6 m²"), L("Hallway", 476, 420),
 ]
 V2_RT = [
-    ("water", 406, 268), ("glass", 489, 420), ("furn:teak", 441, 348),
-    ("planting", 486, 218, 586, 258), ("polished_concrete", 364, 218, 586, 404),
-    ("polished_concrete", 364, 404, 400, 436), ("stair", 364, 436, 586, 466),
+    ("water", 401, 292), ("glass", 489, 421), ("furn:teak", 451.6, 337, 527.6, 366),
+    ("pavers", 439, 228, 491, 269, "paint"),          # pump room (raised, FFL +8.400)
+    ("stair", 439, 270, 490, 311, "paint"),           # steps down to the jacuzzi (+7.950 / +7.700 / +7.450)
+    ("polished_concrete", 364, 218, 586, 404),
+    ("polished_concrete", 364, 404, 400, 440), ("stair", 364, 438, 586, 470),
 ]
-V2_RT_LABELS = [L("Rooftop", 535, 330, "33 m²"), L("Jacuzzi", 406, 268, "Optional add-on", light=True), L("Skylight", 489, 418)]
+V2_RT_LABELS = [L("Rooftop", 545, 393, "33 m²"), L("Jacuzzi", 404, 292, "Optional add-on", light=True),
+                L("Pump Room", 465, 248), L("Skylight", 489, 421)]
 
 
 # ---------------- furniture (decor.py), Villa 2 module ----------------
@@ -93,17 +97,16 @@ V2_GF_DECOR = [  # inside the 7.5 m module (same in every villa, Villa 4 shifted
     ("chair", 476.5, 400, 13, 12, 180), ("chair", 498.5, 400, 13, 12, 180),
     ("tall_units", 421, 416, 445, 433, 1), ("tall_units", 492, 416, 514, 433, 1),
     ("counter", 445, 416, 492, 433, 180, [("sink", 0.3), ("hob", 0.72)]),
-    ("pot_plant", 576, 236, 8), ("pot_plant", 577, 350, 9),
-    ("scooter", 397, 486, 90), ("scooter", 551, 486, 90),
+    ("pot_plant", 577, 350, 9),
 ]
 STRIP = [("shrub", 373, 128, 9, 0), ("palm", 372, 160, 20), ("shrub", 373, 192, 9, 2), ("shrub", 373, 214, 9, 1)]
-GF_OUTSIDE = {  # loungers on the sunbed deck and garden planting, per villa
-    1: [("lounger", 338.4, 158, 90), ("lounger", 338.4, 182, 90),
-        ("palm", 118, 140, 22), ("shrub", 98, 172, 10, 1), ("palm", 126, 214, 20), ("shrub", 132, 258, 10, 2),
-        ("shrub", 140, 298, 9, 0), ("palm", 146, 340, 16), ("shrub", 150, 392, 7, 1)],
-    2: [("lounger", 551, 158, 90), ("lounger", 551, 182, 90)] + STRIP,
-    3: [("lounger", 764, 205, 90)],
-    4: [("lounger", 950, 281, 90), ("pot_plant", 995, 284, 7),
+GF_OUTSIDE = {  # loungers where the revision draws them, and garden planting, per villa
+    1: [("lounger", 233, 236.5, 135), ("lounger", 270.5, 236, 135),
+        ("palm", 92, 152, 15), ("shrub", 101, 195, 9, 1), ("palm", 114, 238, 16), ("shrub", 124, 282, 10, 2),
+        ("shrub", 134, 320, 9, 0), ("palm", 141, 360, 14), ("shrub", 149, 400, 7, 1)],
+    2: [("lounger", 551.5, 160, 73), ("lounger", 551.5, 192, 73)] + STRIP,
+    3: [("lounger", 656.5, 240, 135), ("lounger", 700, 240, 135)],
+    4: [("lounger", 879, 303, 135), ("lounger", 921.5, 303, 135),
         ("palm", 1022, 330, 18), ("shrub", 1026, 380, 12, 1), ("palm", 1030, 440, 20), ("shrub", 1030, 498, 12, 2),
         ("palm", 1034, 546, 18), ("shrub", 812, 581, 10, 0), ("shrub", 852, 582, 10, 2), ("shrub", 892, 581, 10, 1),
         ("shrub", 932, 582, 10, 0), ("shrub", 972, 581, 10, 2), ("shrub", 1012, 582, 10, 1)],
@@ -118,16 +121,14 @@ V2_2F_DECOR = [
     ("tall_units", 399, 314, 425, 331, 2), ("tall_units", 527, 314, 552, 331, 2),
 ]
 V2_RT_DECOR = [
-    ("daybed", 437, 225, 487, 257, 0),
-    ("shrub", 500, 240, 11, 0), ("palm", 525, 241, 22), ("shrub", 552, 238, 11, 2), ("shrub", 575, 242, 10, 1),
-    ("lounge_chair", 516, 274, -25), ("lounge_chair", 553, 276, 25), ("table_round", 534, 288, 6, "#9b7250"),
-    ("table", 404, 338, 480, 366, "#9b7250"),
-    ("chair", 417, 332, 13, 12, 0, "#9b7250"), ("chair", 434, 332, 13, 12, 0, "#9b7250"),
-    ("chair", 451, 332, 13, 12, 0, "#9b7250"), ("chair", 468, 332, 13, 12, 0, "#9b7250"),
-    ("chair", 417, 372, 13, 12, 180, "#9b7250"), ("chair", 434, 372, 13, 12, 180, "#9b7250"),
-    ("chair", 451, 372, 13, 12, 180, "#9b7250"), ("chair", 468, 372, 13, 12, 180, "#9b7250"),
-    ("counter", 492, 387, 586, 403, 180, [("sink", 0.25), ("hob", 0.7)]),
-    ("pot_plant", 576, 330, 9), ("pot_plant", 376, 322, 8),
+    ("lounge_chair", 518.6, 279, -25), ("lounge_chair", 555.6, 279, 25), ("table_round", 537, 289, 6, "#9b7250"),
+    ("table", 451.6, 337, 527.6, 366, "#9b7250"),
+    ("chair", 460.6, 330, 13, 12, 0, "#9b7250"), ("chair", 479.6, 330, 13, 12, 0, "#9b7250"),
+    ("chair", 497.6, 330, 13, 12, 0, "#9b7250"), ("chair", 516.6, 330, 13, 12, 0, "#9b7250"),
+    ("chair", 460.6, 374, 13, 12, 180, "#9b7250"), ("chair", 479.6, 374, 13, 12, 180, "#9b7250"),
+    ("chair", 497.6, 374, 13, 12, 180, "#9b7250"), ("chair", 516.6, 374, 13, 12, 180, "#9b7250"),
+    ("counter", 563, 312, 579, 405, 90, [("sink", 0.14), ("hob", 0.55)]),
+    ("pot_plant", 376, 322, 8),
 ]
 CENTRED = {"palm", "shrub", "pot_plant", "toilet", "lounger", "lounge_chair", "basin_round", "table_round", "chair", "scooter"}
 
@@ -148,46 +149,39 @@ def shift_decor(items, dx, dy=0):
 V4_SHIFT = (425.4, 68)  # Villa 4's rooms are the 7.5 m module moved by this much on the sheet
 
 
-# Overflow (infinity) edge on the ocean side of each pool, from the AELE lines of the ground floor.
+# Overflow (infinity) edge on the ocean side of each pool, from the pool-edge lines of revision 30.11.2026.
 OVERFLOW = {
-    1: [(110.3, 118.4), (301.6, 118.4), (301.6, 126.9), (110.3, 126.9)],
-    2: [(382.4, 133.1), (514.2, 133.1), (514.2, 141.6), (382.4, 141.6)],
-    3: [(595.0, 149.5), (726.8, 170.3), (722.6, 174.0), (599.2, 154.5)],
-    4: [(807.6, 194.4), (913.9, 233.1), (913.9, 241.6), (807.6, 202.9)],
+    1: [(115.9, 128.2), (295.9, 128.2), (295.9, 137.2), (115.9, 137.2)],
+    2: [(387.2, 135.2), (526.9, 143.4), (526.9, 153.1), (387.2, 144.8)],
+    3: [(599.8, 153.7), (740.8, 176.3), (741.6, 186.2), (599.8, 163.5)],
+    4: [(812.4, 200.6), (921.7, 248.1), (919.7, 257.8), (812.4, 211.1)],
 }
 
 
-# Side dimensions of the pool zone for A2 and A3, which the architect only drew for A1: measured
-# on the ground floor at the pool's west end, from the inner face of the boundary wall through the
-# overflow edge, pool and coping to the terrace line (y 224.6). Rows: detail chain, overall.
-POOL_ZONE_DIMS = {
-    2: [[(123.66, 133.07), (133.07, 141.56), (141.56, 218.09), (218.09, 224.6)], [(123.66, 224.6)]],
-    3: [[(141.92, 150.43), (150.43, 154.74), (154.74, 207.59), (207.59, 211.85), (211.85, 224.6)],
-        [(141.92, 224.6)]],
-}
+# The architect dimensions the pool zone only beside A1 (3730, boundary wall to the terrace line at
+# y 224.5). A2 and A3 get the same span measured on the drawing at each pool's west end.
+POOL_ZONE_DIMS = {2: [[(124.52, 224.54)]], 3: [[(142.57, 224.54)]]}
 
 
 def villa_123(n):
     dx = (n - 2) * MODULE
     gf, gfl = shift(V2_GF_HOUSE, V2_GF_HOUSE_LABELS, dx)
     if n == 1:
-        # keep the rug and joinery (first 4), replace V2's shower/terrace (next 2) with Villa 1's own
-        gf = [("water", 206, 165)] + gf[:4] + [
-            ("terrazzo", 157, 222, 195, 256), ("polished_concrete", 195, 215, 372, 256),
-            ("marble", 195, 224.6, 369, 262, "paint"),
-            ("polished_concrete", 300, 100, 372, 222), ("polished_concrete", 108, 100, 302, 214),
-            ("planting", 120, 300), ("planting", 130, 215),
-        ] + gf[6:]
-        gfl = [L("Pool", 206, 163, "15 m²", light=True), L("Sunbed", 338, 211),
-               L("Shower", 178, 240), L("Terrace", 290, 246)] + gfl[2:]
+        # keep the rug and joinery (first 4), replace the module's shower/terrace (next 3) with A1's own
+        gf = [("water", 175, 170)] + gf[:4] + [
+            ("terrazzo", 157, 212, 197, 262), ("polished_concrete", 195, 213, 372, 262),
+            ("marble", 197, 211.8, 366, 262.8, "paint"),
+            ("polished_concrete", 298, 112, 368, 212),          # sunken deck (FFL -0.650) and its steps
+        ] + gf[7:]
+        gfl = [L("Pool", 175, 168, "15 m²", light=True), L("Sunken", 325, 168),
+               L("Shower", 177, 240), L("Terrace", 332, 244)] + gfl[2:]
     elif n == 2:
-        gf = [("water", 448, 175), ("polished_concrete", 512, 100, 586, 226), ("planting", 362, 100, 382, 226),
-              ("polished_concrete", 380, 100, 515, 226)] + gf
-        gfl = [L("Pool", 448, 178, "11 m²", light=True), L("Sunbed", 551, 211)] + gfl
+        gf = [("water", 425, 182), ("polished_concrete", 527, 135, 586, 222)] + gf
+        gfl = [L("Pool", 425, 182, "11.25 m²", light=True), L("Sunbed", 553, 214)] + gfl
     else:
-        gf = [("water", 660, 182), ("polished_concrete", 728, 100, 799, 226), ("planting", 575, 100, 594, 226),
-              ("polished_concrete", 592, 100, 731, 226)] + gf
-        gfl = [L("Pool", 662, 180, "7 m²", light=True), L("Sunbed", 762, 184)] + gfl
+        gf = [("water", 640, 197), ("polished_concrete", 741, 170, 799, 224)] + gf
+        gfl = [L("Pool", 640, 197, "7.4 m²", light=True)] + [
+            dict(l, at=(740, 245)) if l["name"] == "Terrace" else l for l in gfl]
     gf = [("poly", "overflow", OVERFLOW[n])] + gf
     f2, f2l = shift(V2_2F, V2_2F_LABELS, dx)
     rt, rtl = shift(V2_RT, V2_RT_LABELS, dx)
@@ -200,20 +194,20 @@ def villa_123(n):
 def villa_4():
     gf = [
         ("furn:walnut", 797, 435, 820, 503), ("furn:walnut", 845, 478, 870, 503), ("furn:walnut", 905, 478, 930, 503),
-        ("water", 860, 255), ("rug", 832, 345), ("planting", 1030, 450),
+        ("water", 838, 248), ("rug", 832, 345),
         ("terrazzo", 800, 296, 830, 333), ("polished_concrete", 830, 292, 1003, 333),
-        ("marble", 830, 292.6, 1003, 333, "paint"),
-        ("polished_concrete", 912, 172, 1020, 294), ("polished_concrete", 795, 172, 915, 294),
+        ("marble", 833, 292.6, 1003, 333, "paint"),
+        ("polished_concrete", 918, 240, 1006, 290), ("polished_concrete", 795, 172, 1020, 294),
         ("planting", 1000, 172, 1068, 568, "edge"),
         ("terrazzo", 800, 502, 868, 532), ("stair", 868, 502, 975, 532),
         ("marble", 797, 333, 1003, 532), ("pavers", 797, 532, 1003, 568, "edge"), ("pavers", 797, 531, 1001, 567, "paint"),
         ("planting", 790, 568, 1068, 595, "edge"),
     ]
     gf = [("poly", "overflow", OVERFLOW[4])] + gf
-    gfl = [L("Pool", 860, 256, "6 m²", light=True), L("Sunbed", 932, 262),
-           L("Shower", 815, 312), L("Terrace", 925, 314),
+    gfl = [L("Pool", 838, 248, "7.8 m²", light=True),
+           L("Shower", 815, 312), L("Terrace", 972, 316),
            L("Living", 968, 378, "25 m²"), L("Dining + Kitchen", 972, 442, "15 m²"),
-           L("Powder", 834, 518, "3 m²"), L("Bike Parking", 900, 550)]
+           L("Powder", 834, 518, "3 m²")]
     f2 = [("furn", 864, 330), ("furn", 955, 330), ("marble", 864, 365), ("marble", 955, 365),
           ("furn", 824, 392, 852, 412), ("furn", 949, 392, 977, 412),
           ("furn:walnut", 824, 392, 852, 412), ("furn:walnut", 949, 392, 977, 412),
@@ -221,11 +215,11 @@ def villa_4():
           ("marble", 797, 292, 1006, 472), ("marble", 797, 472, 1006, 501), ("stair", 797, 501, 1006, 532)]
     f2l = [L("Bedroom", 850, 322, "14 m²"), L("Bedroom", 955, 322, "14 m²"),
            L("Bathroom", 864, 425, "6 m²"), L("Bathroom", 940, 425, "6 m²"), L("Hallway", 900, 487)]
-    rt = [("water", 830, 337), ("glass", 915, 486), ("furn:teak", 868, 420),
-          ("planting", 915, 288, 1006, 326), ("polished_concrete", 797, 288, 1006, 470),
-          ("polished_concrete", 797, 470, 826, 500), ("stair", 797, 500, 1006, 532)]
-    rtl = [L("Rooftop", 960, 410, "33 m²"), L("Jacuzzi", 830, 337, "Optional add-on", light=True), L("Skylight", 915, 486)]
-    rtd = [it if it[0] != "counter" else it[:3] + (1004,) + it[4:] for it in shift_decor(V2_RT_DECOR, *V4_SHIFT)]
+    rt, rtl = shift(V2_RT, V2_RT_LABELS, V4_SHIFT[0])
+    rt = [(z[0], z[1], z[2] + V4_SHIFT[1]) if len(z) == 3 else
+          (z[0], z[1], z[2] + V4_SHIFT[1], z[3], z[4] + V4_SHIFT[1]) + tuple(z[5:]) for z in rt]
+    rtl = [dict(l, at=(l["at"][0], l["at"][1] + V4_SHIFT[1])) for l in rtl]
+    rtd = shift_decor(V2_RT_DECOR, *V4_SHIFT)
     decor = [shift_decor(V2_GF_DECOR, *V4_SHIFT) + GF_OUTSIDE[4], shift_decor(V2_2F_DECOR, *V4_SHIFT), rtd]
     return [(gf, gfl, decor[0]), (f2, f2l, decor[1]), (rt, rtl, decor[2])]
 
@@ -258,7 +252,8 @@ def build(pdf, out, only=None):
             plan.site_exclude = SITE_EXCLUDE.get((n, page), ())
             if n in (2, 3):
                 plan.shared_from_y = 224.6   # the house from the terrace line down is the same as A1's
-                plan.extra_left = POOL_ZONE_DIMS[n]
+                plan.extra_left = POOL_ZONE_DIMS[n] if page < 2 else ()
+                plan.skip_left_inside = True
             img, legend = plan.render(zones, labels, F, decor, underlay=ground_raw if page else None)
             os.makedirs(os.path.join(out, "brochure"), exist_ok=True)
             plan_only = img.copy()  # plan + dimensions + labels, no title block: for the brochure page
@@ -266,7 +261,7 @@ def build(pdf, out, only=None):
             plan_only.thumbnail((1800, 1800), Image.LANCZOS)
             plan_only.save(os.path.join(out, "brochure", f"villa-a{n}-{slug}.webp"), quality=88, method=6)
             sheet = frame(img, f"Villa A{n}", fname,
-                          "Scale 1:100 at 300 dpi  ·  Indicative, design development 05.01.2026", F, legend)
+                          "Scale 1:100 at 300 dpi  ·  Indicative, architect's revision 30.11.2026", F, legend)
             sheets.append(sheet)
             base = f"villa-a{n}-{slug}"
             sheet.save(os.path.join(out, "hires", base + ".png"), optimize=True)

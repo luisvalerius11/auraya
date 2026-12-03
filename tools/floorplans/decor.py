@@ -448,7 +448,7 @@ class Painter:
                 ww, hh = (H, W) if rot in (90, 270) else (W, H)
                 self.place(base, self.shower(ww, hh), cx, cy, rot, 0.0)
             elif kind == "lounger":
-                self.place(base, self.lounger(19 * k, 54 * k), cx, cy, it[3], 0.3)
+                self.place(base, self.lounger(18 * k, 47 * k), cx, cy, it[3], 0.3)   # 0.65 x 1.65 m, as drawn
             elif kind == "lounge_chair":
                 self.place(base, self.lounge_chair(21 * k, 21 * k), cx, cy, it[3], 0.3)
             elif kind == "daybed":
